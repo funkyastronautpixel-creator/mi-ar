@@ -5,46 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
-  <script>
-    AFRAME.registerComponent('smooth-follow', {
-      schema: {
-        target: { type: 'selector' },
-        pos: { default: 0.2 },
-        rot: { default: 0.15 }
-      },
-      init: function () {
-        this.p = new THREE.Vector3();
-        this.q = new THREE.Quaternion();
-        this.s = new THREE.Vector3();
-        this.first = true;
-        this.el.object3D.visible = false;
-      },
-      tick: function () {
-        var t = this.data.target.object3D;
-        var o = this.el.object3D;
-        if (!t.visible) {
-          o.visible = false;
-          this.first = true;
-          return;
-        }
-        t.updateWorldMatrix(true, false);
-        t.matrixWorld.decompose(this.p, this.q, this.s);
-        if (this.first) {
-          o.position.copy(this.p);
-          o.quaternion.copy(this.q);
-          this.first = false;
-        } else {
-          o.position.lerp(this.p, this.data.pos);
-          o.quaternion.slerp(this.q, this.data.rot);
-        }
-        o.visible = true;
-      }
-    });
-  </script>
 </head>
 <body>
   <a-scene
-    mindar-image="imageTargetSrc: ./targets.mind; maxTrack: 8; filterMinCF: 0.00005; filterBeta: 0.005; warmupTolerance: 5; missTolerance: 10;"
+    mindar-image="imageTargetSrc: ./targets.mind; maxTrack: 8; filterMinCF: 0.0001; filterBeta: 0.005; warmupTolerance: 5; missTolerance: 10;"
     color-space="sRGB"
     renderer="colorManagement: true, physicallyCorrectLights"
     vr-mode-ui="enabled: false"
@@ -63,67 +27,57 @@
 
     <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
 
-    <!-- Objetivos (las imágenes que reconoce la cámara) -->
-    <a-entity id="t0" mindar-image-target="targetIndex: 0"></a-entity>
-    <a-entity id="t1" mindar-image-target="targetIndex: 1"></a-entity>
-    <a-entity id="t2" mindar-image-target="targetIndex: 2"></a-entity>
-    <a-entity id="t3" mindar-image-target="targetIndex: 3"></a-entity>
-    <a-entity id="t4" mindar-image-target="targetIndex: 4"></a-entity>
-    <a-entity id="t5" mindar-image-target="targetIndex: 5"></a-entity>
-    <a-entity id="t6" mindar-image-target="targetIndex: 6"></a-entity>
-    <a-entity id="t7" mindar-image-target="targetIndex: 7"></a-entity>
-
     <!-- Sticker 1 -> modelo 1 -->
-    <a-entity smooth-follow="target: #t0">
+    <a-entity mindar-image-target="targetIndex: 0">
       <a-entity rotation="90 0 0">
         <a-gltf-model src="#m1" position="0 0 0" scale="0.1 0.1 0.1" rotation="0 -90 0" animation-mixer></a-gltf-model>
       </a-entity>
     </a-entity>
 
     <!-- Sticker 2 -> modelo 2 -->
-    <a-entity smooth-follow="target: #t1">
+    <a-entity mindar-image-target="targetIndex: 1">
       <a-entity rotation="90 0 0">
         <a-gltf-model src="#m2" position="0 0 0" scale="0.1 0.1 0.1" rotation="0 -90 0" animation-mixer></a-gltf-model>
       </a-entity>
     </a-entity>
 
     <!-- Sticker 3 -> modelo 3 -->
-    <a-entity smooth-follow="target: #t2">
+    <a-entity mindar-image-target="targetIndex: 2">
       <a-entity rotation="90 0 0">
         <a-gltf-model src="#m3" position="0 0 0" scale="0.1 0.1 0.1" rotation="0 -90 0" animation-mixer></a-gltf-model>
       </a-entity>
     </a-entity>
 
     <!-- Sticker 4 -> modelo 4 -->
-    <a-entity smooth-follow="target: #t3">
+    <a-entity mindar-image-target="targetIndex: 3">
       <a-entity rotation="90 0 0">
         <a-gltf-model src="#m4" position="0 0 0" scale="0.1 0.1 0.1" rotation="0 -90 0" animation-mixer></a-gltf-model>
       </a-entity>
     </a-entity>
 
     <!-- Sticker 5 -> modelo 5 -->
-    <a-entity smooth-follow="target: #t4">
+    <a-entity mindar-image-target="targetIndex: 4">
       <a-entity rotation="90 0 0">
         <a-gltf-model src="#m5" position="0 0 0" scale="0.1 0.1 0.1" rotation="0 -90 0" animation-mixer></a-gltf-model>
       </a-entity>
     </a-entity>
 
     <!-- Sticker 6 -> modelo 6 -->
-    <a-entity smooth-follow="target: #t5">
+    <a-entity mindar-image-target="targetIndex: 5">
       <a-entity rotation="90 0 0">
         <a-gltf-model src="#m6" position="0 0 0" scale="0.1 0.1 0.1" rotation="0 -90 0" animation-mixer></a-gltf-model>
       </a-entity>
     </a-entity>
 
     <!-- Sticker 7 -> modelo 7 -->
-    <a-entity smooth-follow="target: #t6">
+    <a-entity mindar-image-target="targetIndex: 6">
       <a-entity rotation="90 0 0">
         <a-gltf-model src="#m7" position="0 0 0" scale="0.1 0.1 0.1" rotation="0 -90 0" animation-mixer></a-gltf-model>
       </a-entity>
     </a-entity>
 
     <!-- Sticker 8 -> modelo 8 -->
-    <a-entity smooth-follow="target: #t7">
+    <a-entity mindar-image-target="targetIndex: 7">
       <a-entity rotation="90 0 0">
         <a-gltf-model src="#m8" position="0 0 0" scale="0.1 0.1 0.1" rotation="0 -90 0" animation-mixer></a-gltf-model>
       </a-entity>
